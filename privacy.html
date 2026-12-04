@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — TheSTIKZO Automation</title>
+  <meta name="description" content="Privacy Policy for TheSTIKZO Automation describing YouTube Data API v3 usage, Google OAuth scopes, local token storage, SQLite logs, and access revocation.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span>TheSTIKZO Automation</span>
+        <span class="brand-badge">Shorts Studio</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="privacy.html" aria-current="page">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <article class="doc-card">
+      <span class="eyebrow">Legal &amp; API Transparency</span>
+      <h1>Privacy Policy</h1>
+      <p><strong>Effective Date:</strong> [Insert Effective Date — e.g., December 2026]</p>
+      <p>
+        This Privacy Policy explains how <strong>TheSTIKZO Automation</strong> accesses, uses, stores, and protects information obtained through Google OAuth and the YouTube Data API v3. This documentation website is static and uses no tracking scripts, cookies, or third-party analytics.
+      </p>
+
+      <h2>1. YouTube Data API v3 Usage</h2>
+      <p>
+        TheSTIKZO Automation integrates with Google's official <strong>YouTube Data API v3</strong> solely to automate video publishing and verification for the authorized operator's YouTube channel (TheSTIKZO).
+      </p>
+
+      <h2>2. Google OAuth Scopes Requested</h2>
+      <p>During Google OAuth 2.0 Desktop authorization, the application requests only the following two permissions:</p>
+      <ul>
+        <li>
+          <code>https://www.googleapis.com/auth/youtube.upload</code> — Used to upload rendered MP4 YouTube Shorts, set video titles, descriptions, tags, category metadata, and privacy status, and upload custom thumbnail images where supported.
+        </li>
+        <li>
+          <code>https://www.googleapis.com/auth/youtube.readonly</code> — Used to call <code>channels.list</code> (<code>mine=true</code>) to verify the authenticated channel identity and ID before uploading, and to call <code>videos.list</code> to confirm uploaded video metadata and status.
+        </li>
+      </ul>
+
+      <h2>3. Channel Identity Verification &amp; Publishing Operations</h2>
+      <p>
+        Before any upload occurs, the automation queries the authenticated user's channel ID and title via <code>youtube.readonly</code> and aborts if the channel does not match the configured target channel. It does not read private viewer data, comments, or unrelated Google account services (such as Gmail or Drive).
+      </p>
+
+      <h2>4. Local Storage of Tokens, Database Records, and Logs</h2>
+      <ul>
+        <li>
+          <strong>OAuth Tokens:</strong> Access and refresh tokens obtained via Google OAuth are stored locally on the operator's computer in <code>credentials/token.json</code> and are never published to this website or transmitted to third-party servers.
+        </li>
+        <li>
+          <strong>SQLite Production Records:</strong> Story metadata, asset provenance manifests, quality-control results, and YouTube upload IDs/URLs are stored locally in an SQLite database (<code>stories/studio.db</code>) to prevent duplicate uploads and track run history.
+        </li>
+        <li>
+          <strong>Execution Logs:</strong> Pipeline execution and error logs are written locally in the operator's <code>logs/</code> directory without printing OAuth tokens or client secrets.
+        </li>
+      </ul>
+
+      <h2>5. No Selling, Renting, or Sharing of Google User Data</h2>
+      <p>
+        TheSTIKZO Automation does <strong>not</strong> sell, rent, trade, or share Google user data or YouTube channel data with any third parties, advertisers, data brokers, or external AI training services. Data accessed via Google APIs is used strictly for the local publishing workflow described above, in accordance with the Google API Services User Data Policy (including Limited Use requirements).
+      </p>
+
+      <h2>6. How to Revoke Access</h2>
+      <p>An authorized user can revoke TheSTIKZO Automation's access at any time:</p>
+      <ol>
+        <li>Open your Google Account permissions page at <a href="https://myaccount.google.com/permissions" rel="noopener noreferrer">https://myaccount.google.com/permissions</a>.</li>
+        <li>Locate the application entry for this project and select <strong>Remove Access</strong>.</li>
+        <li>Optionally delete the local <code>credentials/token.json</code> file from the operator's computer.</li>
+      </ol>
+
+      <h2>7. Application Verification Status</h2>
+      <p>
+        TheSTIKZO Automation is an operator-run automation tool. No claim is made on this site that Google has verified the application unless and until Google completes its official OAuth verification process.
+      </p>
+
+      <h2>8. Contact Information</h2>
+      <p>
+        For privacy questions, data deletion requests, or operator inquiries, contact:<br>
+        <strong>Operator Name:</strong> [Owner Name — to be completed by the owner]<br>
+        <strong>Contact Email:</strong> [Owner Contact Email — to be completed by the owner]<br>
+        <strong>Project Repository:</strong> [GitHub Repository URL — to be completed by the owner]
+      </p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>TheSTIKZO Automation</span>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
